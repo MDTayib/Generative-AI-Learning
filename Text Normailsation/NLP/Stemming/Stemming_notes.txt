@@ -1,0 +1,17 @@
+what is stemming?
+
+-stemming is a NLP(Natural Learning process) Technique That reduces the words to its root form by removing prefices or suffixes.
+eg -
+* Reading -> suffix is Read
+* Studies -> suffix is Studi (here it is draw back because it just removes the suffix or prefix without correcting the spelling)
+* Removing -> remov
+
+the solution for this is lemmatization
+
+How it removes the suffix
+ -it removes by using Nltk (Natural laungauage tool kit)
+
+ when do we use the stemming 
+ -we use for small projects not for real time project because it reduces the word not as per the dictionary
+
+ 
