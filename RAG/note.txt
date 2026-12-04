@@ -1,9 +1,35 @@
 RAG (Retrieval Augmented Generation)
 😊💕😁👍😒👌❤️
-what is RAG?
--RAG (Retrieval Augmented Generation) is a technique that Retrieve the relevant information from the external source and used to generate information accurate, contect based by using LLM.
 
-where it is used?
--Chatbots
--Chatbots + AI Agents
--Chatbots + MCP(Model context protocol) 
+What is RAG?
+- RAG (Retrieval Augmented Generation) is a technique where we first retrieve the relevant information from an external source (PDF, text file, website, database) and then give it to an LLM, so the LLM can generate an accurate, context-based answer.
+
+Why do we need RAG?
+- An LLM only knows what it was trained on, so it does not know our private data (our PDFs, company documents, notes).
+- An LLM does not know recent information after its training date.
+- An LLM can sometimes make up wrong answers (hallucination). RAG reduces this because the answer comes from real documents.
+
+Where is it used?
+- Chatbots
+- Chatbots + AI Agents
+- Chatbots + MCP (Model Context Protocol)
+
+How does RAG work? (steps)
+1. Load      - read the documents (Document Loader)
+2. Split     - break big text into small pieces called chunks (Text Splitter)
+3. Embed     - convert each chunk into numbers called embeddings (Embedding Model)
+4. Store     - save the embeddings in a Vector Database
+5. Retrieve  - when the user asks a question, find the most similar chunks
+6. Generate  - send the question + retrieved chunks to the LLM to get the final answer
+
+What is a Document Loader?
+- A Document Loader reads data from a source and converts it into LangChain Document objects.
+- Every Document has 2 parts:
+  1. page_content = the text
+  2. metadata     = extra information (file name, page number, etc.)
+
+Common Document Loaders
+- TextLoader      -> .txt files
+- PyPDFLoader     -> PDF files (one Document per page)
+- CSVLoader       -> CSV files
+- WebBaseLoader   -> web pages
